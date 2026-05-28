@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OBP 컴퍼니 — One Big Problem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:1B3A6B;--white:F5F2EB;--black:0A0A0A;--light:F0ECE3;--gray:888}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#0A0A0A;color:#F5F2EB;font-family:"Noto Sans KR",sans-serif;overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:20px 48px;background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
+.logo{font-family:"Bebas Neue",sans-serif;font-size:28px;letter-spacing:4px;color:#F5F2EB;text-decoration:none}
+.logo span{color:#1B3A6B}
+nav a{color:#888;text-decoration:none;font-size:13px;letter-spacing:1px;transition:color .2s}
+nav a:hover{color:#F5F2EB}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 48px 80px;position:relative;overflow:hidden}
+.hero::before{content:"OBP";position:absolute;right:-60px;top:50%;transform:translateY(-50%);font-family:"Bebas Neue",sans-serif;font-size:clamp(200px,30vw,480px);color:rgba(255,255,255,.03);pointer-events:none;letter-spacing:-10px}
+.hero-tag{font-size:12px;letter-spacing:4px;color:#1B3A6B;text-transform:uppercase;margin-bottom:32px;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(56px,10vw,140px);line-height:.9;letter-spacing:-2px;margin-bottom:40px;opacity:0;animation:fadeUp .8s .4s forwards}
+.hero h1 em{font-style:normal;color:#2E5490;display:block}
+.hero-sub{max-width:560px;font-size:17px;font-weight:300;line-height:1.8;color:rgba(245,242,235,.7);margin-bottom:52px;opacity:0;animation:fadeUp .8s .6s forwards}
+.hero-sub strong{color:#F5F2EB;font-weight:700}
+.cta-group{display:flex;gap:16px;flex-wrap:wrap;opacity:0;animation:fadeUp .8s .8s forwards}
+.btn-primary{display:inline-block;padding:16px 40px;background:#1B3A6B;color:#F5F2EB;text-decoration:none;font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(27,58,107,.4)}
+.btn-secondary{display:inline-block;padding:16px 40px;border:1px solid rgba(255,255,255,.2);color:#F5F2EB;text-decoration:none;font-size:14px;letter-spacing:2px;text-transform:uppercase;transition:border-color .2s,background .2s}
+.btn-secondary:hover{border-color:#F5F2EB;background:rgba(255,255,255,.06)}
+.problems{padding:120px 48px;background:#F0ECE3;color:#0A0A0A}
+.section-tag{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:#1B3A6B;margin-bottom:24px;display:block}
+.problems h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-1px;margin-bottom:64px}
+.problem-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px}
+.problem-item{background:#F5F2EB;padding:40px 36px;border-top:3px solid #0A0A0A;transition:border-color .2s}
+.problem-item:hover{border-color:#1B3A6B}
+.problem-num{font-family:"Bebas Neue",sans-serif;font-size:56px;color:rgba(10,10,10,.08);line-height:1;margin-bottom:16px}
+.problem-item h3{font-size:18px;font-weight:700;margin-bottom:12px;line-height:1.4}
+.problem-item p{font-size:14px;font-weight:300;color:#555;line-height:1.7}
+.solution{padding:120px 48px;background:#0A0A0A}
+.solution h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-1px;margin-bottom:16px}
+.solution h2 span{color:#2E5490}
+.solution-lead{font-size:17px;font-weight:300;color:rgba(245,242,235,.6);max-width:560px;line-height:1.8;margin-bottom:80px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.06)}
+.service-item{padding:48px 40px;background:#0A0A0A;border-top:2px solid transparent;transition:border-color .3s,background .3s}
+.service-item:hover{border-color:#1B3A6B;background:rgba(27,58,107,.04)}
+.service-icon{font-size:32px;margin-bottom:24px;display:block}
+.service-item h3{font-size:20px;font-weight:700;margin-bottom:12px}
+.service-item p{font-size:14px;font-weight:300;color:rgba(245,242,235,.55);line-height:1.8}
+.meaning{padding:120px 48px;background:#1B3A6B;text-align:center}
+.meaning h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(48px,8vw,120px);line-height:1;letter-spacing:-2px;margin-bottom:32px;color:#F5F2EB}
+.meaning p{font-size:18px;font-weight:300;color:rgba(245,242,235,.85);max-width:600px;margin:0 auto 16px;line-height:1.8}
+.meaning .obp-full{font-size:13px;letter-spacing:6px;text-transform:uppercase;color:rgba(245,242,235,.6);margin-bottom:48px;display:block}
+.contact{padding:120px 48px;background:#F5F2EB;color:#0A0A0A}
+.contact h2{font-family:"Bebas Neue",sans-serif;font-size:clamp(40px,6vw,88px);line-height:1;letter-spacing:-1px;margin-bottom:16px}
+.contact-lead{font-size:17px;font-weight:300;color:#666;max-width:520px;line-height:1.8;margin-bottom:52px}
+.contact-box{display:inline-flex;align-items:center;gap:20px;padding:32px 48px;background:#0A0A0A;color:#F5F2EB}
+.contact-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#888;display:block;margin-bottom:4px}
+.contact-email{font-size:18px;font-weight:700;letter-spacing:1px}
+.contact-divider{width:1px;height:48px;background:rgba(255,255,255,.1)}
+.contact-cta{display:inline-block;padding:14px 32px;background:#1B3A6B;color:#F5F2EB;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;transition:opacity .2s}
+.contact-cta:hover{opacity:.85}
+footer{padding:40px 48px;background:#0A0A0A;border-top:1px solid rgba(255,255,255,.06);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+footer .logo{font-size:20px}
+footer p{font-size:12px;color:#888;line-height:1.6}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){nav{padding:16px 24px}.hero,.problems,.solution,.meaning,.contact{padding:80px 24px}footer{padding:32px 24px;flex-direction:column;align-items:flex-start}.contact-box{flex-direction:column;align-items:flex-start;padding:28px 32px}.contact-divider{width:48px;height:1px}}
+</style>
+</head>
+<body>
+<nav><a href="#" class="logo">O<span>B</span>P</a><a href="#contact">상담 신청 →</a></nav>
+<section class="hero">
+<p class="hero-tag">One Big Problem · AI 도입 전문</p>
+<h1>사장님 회사의<br><em>하나의 문제.</em>우리가 풀겠습니다.</h1>
+<p class="hero-sub">복잡한 시스템 필요 없습니다.<br><strong>지금 가장 아픈 문제 하나</strong>를 AI로 해결합니다.<br>그 하나가 바뀌면 사업 전체가 바뀝니다.</p>
+<div class="cta-group"><a href="#contact" class="btn-primary">30분 무료 상담</a><a href="#solution" class="btn-secondary">어떻게 하나요?</a></div>
+</section>
+<section class="problems" id="problem">
+<span class="section-tag">The Problem</span>
+<h2>혹시 이런 상황<br>아니신가요?</h2>
+<div class="problem-list">
+<div class="problem-item"><div class="problem-num">01</div><h3>견적 뽑는 데<br>하루가 다 간다</h3><p>도면 받고, 계산하고, 메일 쓰고.<br>이 반복 업무가 대표님 시간을 잡아먹습니다.</p></div>
+<div class="problem-item"><div class="problem-num">02</div><h3>납기 관리를<br>아직도 엑셀로 한다</h3><p>거래처마다 다른 파일, 버전 혼선.<br>실수 하나가 거래처를 잃게 만듭니다.</p></div>
+<div class="problem-item"><div class="problem-num">03</div><h3>사람 구하기가<br>너무 힘들다</h3><p>관리직 한 명 뽑으면 월 300만원.<br>그 돈으로 AI가 대신 할 수 있습니다.</p></div>
+<div class="problem-item"><div class="problem-num">04</div><h3>대표가 없으면<br>돌아가질 않는다</h3><p>모든 게 대표님 머릿속에 있습니다.<br>이 구조가 성장의 천장입니다.</p></div>
+</div></section>
+<section class="solution" id="solution">
+<span class="section-tag">The Solution</span>
+<h2>OBP가<br><span>해드리는 것</span></h2>
+<p class="solution-lead">거창한 디지털 전환 필요 없습니다.<br>지금 가장 아픈 문제 하나를 정확히 찾아서, AI로 해결합니다.</p>
+<div class="services">
+<div class="service-item"><span class="service-icon">⚙️</span><h3>반복 업무 자동화</h3><p>견적 초안 작성, 납기 현황 정리, 발주서 처리.<br>사람이 하던 반복 업무를 AI가 대신합니다.</p></div>
+<div class="service-item"><span class="service-icon">📞</span><h3>고객 응대 자동화</h3><p>자주 오는 문의는 AI가 먼저 답합니다.<br>대표님은 중요한 상담에만 집중하세요.</p></div>
+<div class="service-item"><span class="service-icon">📊</span><h3>현황 실시간 파악</h3><p>재고·납기·매출을 한눈에.<br>보고서 만드는 시간이 사라집니다.</p></div>
+<div class="service-item"><span class="service-icon">🎯</span><h3>AI 도입 컨설팅</h3><p>우리 회사에 뭐가 필요한지 모르겠다면,<br>먼저 진단부터 해드립니다. 무료로.</p></div>
+</div></section>
+<section class="meaning">
+<span class="obp-full">One Big Problem</span>
+<h2>문제는 하나면<br>충분합니다</h2>
+<p>복잡하게 생각하지 않습니다.<br>사업을 막고 있는 <strong>그 하나의 문제</strong>를 정확히 찾아서 해결합니다.</p>
+<p style="margin-top:24px;font-size:15px;color:rgba(245,242,235,.7);max-width:640px;margin-left:auto;margin-right:auto;line-height:2;">스티브 잡스는 복귀 후 수십 개 제품을 버리고 단 4가지에만 집중했습니다.<br>그 하나의 결정이 애플을 살렸습니다.<br><br>가장 큰 돌을 쓰러뜨리면 나머지는 저절로 따라옵니다.<br><strong>한 곳에 집중할 때</strong> 폭발적인 변화가 시작됩니다.</p>
+</section>
+<section class="contact" id="contact">
+<span class="section-tag">Contact</span>
+<h2>지금 바로<br>시작하세요</h2>
+<p class="contact-lead">거창하게 생각하지 마세요.<br>30분만 주시면 어디서 막히는지, 뭘 자동화할 수 있는지<br>먼저 찾아드립니다. 비용 없습니다.</p>
+<div class="contact-box"><div><span class="contact-label">Email</span><div class="contact-email">obpobpai@gmail.com</div></div><div class="contact-divider"></div><a href="mailto:obpobpai@gmail.com?subject=AI 도입 상담 신청" class="contact-cta">상담 신청 →</a></div>
+</section>
+<footer><a href="#" class="logo">O<span style="color:#2E5490">B</span>P</a><p>AI 도입전문 OBP 컴퍼니<br>대표: 심우승 · obpobpai@gmail.com<br>사업자등록번호: 852-33-01771</p><p style="text-align:right">© 2026 OBP Company.<br>One Big Problem, Solved.</p></footer>
+</body></html>
